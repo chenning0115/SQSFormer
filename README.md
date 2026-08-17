@@ -37,6 +37,14 @@ How to use it?
 ---------------------
 1. Prepare HSI datasets, such as IP, PU, WH, etc. Before use, it is necessary to perform train/test splitting. The data format can refer to the provided reference data at *data/Indian/Indian_10_split.mat*. Store the splitted data in the corresponding folders under the data directory. For example, store the IP dataset in *data/Indian*. The file names of the mat files should follow the format *SIGN_NUM_split.mat*, where *SIGN* represents the data identifier and *NUM* represents the number of training samples for each class.
 
+   To generate a split `.mat` file from the raw HSI and ground-truth data, use the provided script:
+   ```
+   python src/data_provider/create_split.py \
+       --input <raw_hsi.mat> --gt <gt.mat> \
+       --num_per_class 10 --sign Indian --output_dir data/Indian
+   ```
+   The split method randomly selects `NUM` training pixels per class; all remaining valid pixels form the test set.
+
 2. Modify the parameters in *src/params_use/sqsformer.json* according to the data file path, mainly for the data_sign and data_file parameters. For example: *data/Indian/Indian_10_split.mat => data/[data_sign]/[data_file]_split.mat*.
 
 3. Run the code.
